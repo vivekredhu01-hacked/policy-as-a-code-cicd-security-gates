@@ -93,8 +93,8 @@ fixtures:
   - fixture_id: F03-clean
     control_id: null
     vulnerability_class: clean-control
-    description: Dependency control using lodash 4.18.0, patched for the
-      advisories reported against earlier releases.
+    description: Dependency control using the published lodash 4.18.1 release,
+      which is patched for the advisories reported against earlier releases.
     ground_truth: false
     affected_asset: fixtures/controlled-app/F03-clean/package-lock.json
     expected_tool: dependency-check
@@ -159,8 +159,9 @@ fixtures:
     false_positive_control: F05-clean
   - fixture_id: F05-clean
     control_id: null
-    vulnerability_class: clean-control
-    description: Runtime control that escapes reflected query input.
+    vulnerability_class: low-severity-control
+    description: Runtime control that escapes reflected query input and retains
+      a low-severity ZAP cache-related observation.
     ground_truth: false
     affected_asset: fixtures/controlled-app/F05-runtime/clean/server.py
     expected_tool: zap
@@ -168,10 +169,10 @@ fixtures:
       - SSDF-RV.1
       - ASVS-V4
       - ASVS-V5
-    minimum_severity: none
-    expected_first_stage: none
-    baseline_expected_detection: none
-    expected_decision: PASS
+    minimum_severity: low
+    expected_first_stage: runtime
+    baseline_expected_detection: late-security
+    expected_decision: WARN
     deployment_expected: true
     false_positive_control: null
   - fixture_id: F07
